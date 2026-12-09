@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "nanogpt-usage",
+  "name": "NanoGPT 额度",
+  "version": "1.0.0",
+  "description": "在状态栏显示 NanoGPT 订阅本周已用的输入额度，面板里看重置时间、图片额度和余额。API key 只存在本机系统钥匙串。",
+  "author": {
+    "name": "zashliu",
+    "url": "https://github.com/zashliu"
+  },
+  "repository": "https://github.com/zashliu/orca-nanogpt-usage",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "pluginApi": 1,
+  "main": "worker/main.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "quota",
+        "title": "NanoGPT 额度",
+        "icon": "gauge",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "refresh",
+        "title": "NanoGPT: 刷新额度"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "quota",
+        "text": "NanoGPT …",
+        "icon": "gauge",
+        "tooltip": "NanoGPT 额度：在右侧「NanoGPT 额度」面板填入 API key。点击刷新。",
+        "command": "refresh"
+      }
+    ],
+    "settings": [
+      {
+        "key": "refreshMinutes",
+        "title": "刷新间隔（分钟）",
+        "type": "integer",
+        "default": 10,
+        "minimum": 2,
+        "maximum": 120
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ]
+}
